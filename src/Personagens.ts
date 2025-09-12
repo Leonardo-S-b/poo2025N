@@ -10,10 +10,14 @@ export class personagem {
     manaMaxima: number ;
     vidaAtual: number; 
     vidaMaxima: number ;
+    magias:string[];
     forca: number ;
     agilidade: number; 
+    AtaqueMagico: number;
     poderAtaque: number ;
     experiencia: number ;
+    inteligencia: number ;
+    dano: number ;
 
     // Construtor da classe personagem usado para inicializar os atributos
     // cria uma instância de personagem com um nome e define os atributos iniciais
@@ -33,7 +37,12 @@ export class personagem {
         this.agilidade = 0;
         this.poderAtaque = 0;
         this.experiencia = 0;
+        this.dano = 0;
+        this.AtaqueMagico = 0;
+        this.inteligencia = 0;
+        this.magias = []
     }   
+    
     treinarAtaque(numHoras: number) {
         const consumoManaPorHora = 20
         if(this.manaAtual >= consumoManaPorHora * numHoras){
@@ -51,15 +60,36 @@ export class personagem {
         
         if (dadoAtaqueP < dadoAtaquep2){
             P2.vidaAtual -= ataqueP;
+            console.log(`${this.nome} atacou ${P2.nome} com ${ataqueP} de dano`);
         }else{
             this.vidaAtual -= ataqueP2;
             
         }
-    
 
 
     }
 
+    ataqueMagico(p: personagem, magias: string ): void{
+        let dadoAtaqueP = (Math.floor(1 + Math.random() * 20));
+        let dadoAtaquep2 = (Math.floor(1 + Math.random() * 20));
+        let ataqueP = this.AtaqueMagico + this.inteligencia;
+        let ataqueP2 = p.poderAtaque + p.forca;
+        
+        if (dadoAtaqueP > dadoAtaquep2){
+           p.vidaAtual -= ataqueP;
+           const manaGasta = 15; 
+           this.manaAtual -= manaGasta;
+        }else{
+            this.vidaAtual -= ataqueP2;
+        }
+            
+    }
+        
+    
+        
+    
+        
+    
     standby(){
         if (this.manaAtual <= 35){
             let recuperarMana = this.manaAtual + (this.manaMaxima * 0.10);

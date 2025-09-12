@@ -1,6 +1,6 @@
 
 
-export class Arma{
+export class Armas{
     nome: string;
     dano: number;
     tipo: string;
